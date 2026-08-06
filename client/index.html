@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Safe Location Sharing (Consent-first)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Safe Location Sharing (Consent-first)</h1>
+    <p>This demo requests your permission to access your location and (optionally) device info, then sends only the selected fields to the endpoint you provide.</p>
+
+    <label for="endpoint">Server endpoint (POST):</label>
+    <input id="endpoint" type="url" value="http://localhost:3000/locations" style="width:100%">
+
+    <fieldset>
+      <legend>Data to share</legend>
+      <label><input type="checkbox" id="shareDevice" checked> Device information (userAgent, platform, language)</label><br>
+      <label><input type="checkbox" id="shareBattery"> Battery level (if supported)</label>
+    </fieldset>
+
+    <button id="shareBtn">Request permission and share</button>
+
+    <section id="status">
+      <h2>Status</h2>
+      <pre id="out">Idle</pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
